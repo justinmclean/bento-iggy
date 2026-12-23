@@ -1,0 +1,21 @@
+# Prints the orders with their place in Iggy.
+input:
+  iggy:
+    address: localhost:18390
+    username: iggy
+    password: iggy
+    stream: shop
+    topic: orders
+    consumer_group: printer
+
+pipeline:
+  # One thread keeps the order.
+  threads: 1
+  processors:
+    - mapping: |
+        root = this
+        root.partition = metadata("iggy_partition")
+        root.offset = metadata("iggy_offset")
+
+output:
+  stdout: {}
